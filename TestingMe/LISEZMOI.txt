@@ -1,0 +1,56 @@
+HOTEL MANAGER - Jeu de gestion d'hotel (C++ / POO / raylib)
+
+COMPILATION
+  Linux  : sudo apt install libraylib-dev   puis   make
+  macOS  : brew install raylib              puis   make
+  Windows: w64devkit/MinGW + raylib         puis   make
+  (ou : g++ -std=c++17 *.cpp -o HotelManager -lraylib -lGL -lm -lpthread -ldl -lrt -lX11)
+
+COMMANDES
+  W / S (ou fleches)  : monter / descendre
+  A / D (ou fleches)  : gauche / droite (grille des chambres, dates, nuits)
+  ENTREE ou ESPACE    : valider
+  ECHAP ou Q          : retour
+  Menu : touches 0 a 9 en acces direct
+  Clients : N nouveau (formulaire clavier), X supprimer, F rechercher
+  Reservations : N nouvelle, P encaisser, X annuler
+  F11 (ou ALT+ENTREE) : plein ecran / fenetre (le jeu est zoome a la taille de l'ecran)
+
+REGLES RAPIDES
+  - 30 jours (menu 8 = passer au jour suivant). Charges fixes prelevees chaque soir.
+  - Chaque client a un souhait (type de chambre, nombre de nuits) : le respecter
+    et garder les chambres propres augmente la reputation.
+  - Un client sans reservation pendant 3 jours repart (-2 reputation).
+  - Victoire : jour 30 atteint, budget >= 35000 DH et reputation >= 65.
+  - Defaite : solde negatif a la fin d'une journee (faillite).
+
+
+=== NOUVEAUTES : SAUVEGARDE ET ICONE ===
+
+Sauvegarde
+- Menu principal : F5 (ou l'entree "Sauvegarder la partie") ecrit hotel_save.txt
+  a cote de l'executable. F9 (ou "Charger la sauvegarde") recharge la partie.
+- Sont sauvegardes : jour, budget, revenus/depenses et historique, reputation,
+  niveaux d'amelioration, chambres (proprete, niveau), clients, reservations,
+  statistiques et journal.
+- Un fichier invalide ou modifie a la main est refuse : la partie en cours
+  n'est pas touchee. Au lancement, un message signale si une sauvegarde existe.
+
+Icone de l'exe (immeuble d'hotel)
+- Fichiers : hotel.ico + hotel.rc.
+- MinGW / w64devkit : "make" compile hotel.rc avec windres et l'integre a l'exe.
+- Visual Studio : clic droit sur le projet > Ajouter > Element existant... > hotel.rc
+  (il apparait dans "Fichiers de ressources"), puis Regenerer. Gardez hotel.ico
+  dans le meme dossier que hotel.rc.
+- La fenetre du jeu affiche aussi la meme icone (HotelPic.ico, integree dans IconeFenetre.h).
+- Si l'ancienne icone reste affichee, c'est le cache Windows : renommez l'exe ou
+  redemarrez l'Explorateur.
+
+
+=== VERSION SANS GET NI SET ===
+- Plus aucun accesseur getX()/setX() : les donnees restent privees/protegees et les
+  classes qui en ont besoin sont declarees "friend" (Hotel, Jeu, Finance, Reservation).
+- Les fonctions de comportement gardent un nom sans "get" : type(), capacite(),
+  coutNettoyage(), prixNuit(), solde(), revenuDuJour(), jourDepart(), compterInstances().
+- Les setters (definirSouhait, restaurer, reglerProchainId...) sont remplaces par
+  des affectations directes dans Hotel (friend), avec les memes controles de bornes.
